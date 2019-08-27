@@ -55,8 +55,8 @@ Sometimes the CI will post a message reporting that some of the configurations f
   - Install the hook manually: 
   
 ```
-    $ conan config install https://github.com/conan-io/hooks -sf hooks -tf hooks`
-    $ conan config set hooks.conan-center`
+    $ conan config install https://github.com/conan-io/hooks -sf hooks -tf hooks
+    $ conan config set hooks.conan-center
 ```
 
    - Export the env var `CONAN_HOOK_ERROR_LEVEL=40` in order to fail if an error from the hook is reported.

@@ -8,6 +8,8 @@ The CI system will also report with messages in the PR any error in the process,
 
 The Bintray [conan-center](https://bintray.com/conan/conan-center) repository contains recipes and packages contributed using the previous mechanism of doing `inclusion request` on the Bintray platform. All the package recipes will be adapted and migrated to this new mechanism, in addition to the new contributions we receive.
 
+The references of the recipes won't contain the `user/channel` part. You will be able to install them specifying only `library_name/version` as a requirement, omitting the `@user/channel` part. (Conan >= 1.18).
+
 This process of contributing to the conan central repository is much easier for the community, previously it was needed to set up the CI services like Travis, Appveyor or Azure to contribute on Bintray with the binary packages, now, the connected CI system will do all the work out of the box. You only need to open a pull request with a recipe following some simple rules.
 
 # How to submit a Pull Request

@@ -32,6 +32,13 @@ Make sure you are using the latest [Conan client](https://conan.io/downloads) ve
       - Note: You can submit only 1 recipe per pull request.
   4. Create a new recipe or a version:
       - Run `cit new .` and follow the wizard. (The "." is the folder with the checkout of the fork)
+      - Edit or create the `conanfile.py` and a `test_package` folder for the recipe. Remember to adjust the `source()` method to get the download URL from the [self.conan_data](https://github.com/conan-io/conan-center-index/wiki/Index-folder-structure#3-create-the-conandatayml):
+
+```
+def source(self):
+    tools.get(**self.conan_data["sources"][self.version])
+```
+
   5. Test the recipe locally:
        - Install the `conan-center` hook:
 
@@ -43,7 +50,7 @@ Make sure you are using the latest [Conan client](https://conan.io/downloads) ve
 
        - To create a package for another configuration:
 
-       `$ cit run . lib/1.0` --profile path/to/profile
+       `$ cit run . lib/1.0 --profile path/to/profile`
 
   6. Submitting a Pull Request to the **master branch**. You will receive some messages from the CI system about errors or success. Once the build is green, the Pull Request will be reviewed, feedback provided and eventually merged.
 

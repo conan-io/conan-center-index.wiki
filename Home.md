@@ -2,7 +2,7 @@
 
 The [conan-center-index](https://github.com/conan-io/conan-center-index) (this repository) contains recipes for the [conan-center](https://bintray.com/conan/conan-center) repository.
 
-To contribute with a Conan recipe into the `conan-center` repository you can submit a [Pull Request](https://github.com/conan-io/conan-center-index/pulls) to the master branch of this repository. The connected **continuous integration system** will generate the binary packages automatically.
+To contribute with a Conan recipe into the `conan-center` repository you can submit a [Pull Request](https://github.com/conan-io/conan-center-index/pulls) to the **master branch** of this repository. The connected **continuous integration system** will generate the binary packages automatically.
 
 The CI system will also report with messages in the PR any error in the process, even linking to the logs to see more details and debug.
 
@@ -40,7 +40,7 @@ Make sure you are using the latest [Conan client](https://conan.io/downloads) ve
 
        `$ cit run . lib/1.0` --profile path/to/profile
 
-  5. Submitting a Pull Request to "master". You will receive some messages from the CI system about errors or success. Once the build is green, the Pull Request will be reviewed, feedback provided and eventually merged.
+  5. Submitting a Pull Request to the **master branch**. You will receive some messages from the CI system about errors or success. Once the build is green, the Pull Request will be reviewed, feedback provided and eventually merged.
 
 Sometimes the CI will post a message reporting that some of the configurations failed, for example, a build on Linux x86. You will find a link to the profile that failed. You can use the `cit run . lib/1.0 --profile_url xxx`.
     

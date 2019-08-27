@@ -23,13 +23,16 @@ Make sure you are using the latest [Conan client](https://conan.io/downloads) ve
   The easier way is to install the `conan-index-tools` package that will create for us the needed files and folders for the new recipe.
 
   1. [Fork this repository on github](https://github.com/conan-io/conan-center-index/fork)
-  2. Install the `conan-index-tools` by running `pip install conan-index-tools`
-  2. Create a clean branch:
+  2. Install the `conan-index-tools`:
+   
+    pip install conan-index-tools
+  
+  3. Create a clean branch:
       - `git checkout -b feature/my_recipe`
       - Note: You can submit only 1 recipe per pull request.
-  3. Create a new recipe or a version:
+  4. Create a new recipe or a version:
       - Run `cit new .` and follow the wizard. (The "." is the folder with the checkout of the fork)
-  4. Test the recipe locally:
+  5. Test the recipe locally:
        - Install the `conan-center` hook:
 
        `$ cit setup` (You can disable it later with `cit setup --clean`)
@@ -42,7 +45,7 @@ Make sure you are using the latest [Conan client](https://conan.io/downloads) ve
 
        `$ cit run . lib/1.0` --profile path/to/profile
 
-  5. Submitting a Pull Request to the **master branch**. You will receive some messages from the CI system about errors or success. Once the build is green, the Pull Request will be reviewed, feedback provided and eventually merged.
+  6. Submitting a Pull Request to the **master branch**. You will receive some messages from the CI system about errors or success. Once the build is green, the Pull Request will be reviewed, feedback provided and eventually merged.
 
 Sometimes the CI will post a message reporting that some of the configurations failed, for example, a build on Linux x86. You will find a link to the profile that failed. You can use the `cit run . lib/1.0 --profile_url xxx`.
     

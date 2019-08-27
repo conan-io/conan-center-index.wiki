@@ -6,11 +6,15 @@ To contribute with a Conan recipe into the `conan-center` repository you can sub
 
 The CI system will also report with messages in the PR any error in the process, even linking to the logs to see more details and debug.
 
-The current `conan-center` repository contains recipes and packages contributed using the previous mechanism of doing `inclusion request` on the Bintray platform. All the package recipes will be adapted and migrated to this new mechanism, in addition to the new contributions we receive.
+The Bintray [conan-center](https://bintray.com/conan/conan-center) repository contains recipes and packages contributed using the previous mechanism of doing `inclusion request` on the Bintray platform. All the package recipes will be adapted and migrated to this new mechanism, in addition to the new contributions we receive.
 
 This process of contributing to the conan central repository is much easier for the community, previously it was needed to set up the CI services like Travis, Appveyor or Azure to contribute on Bintray with the binary packages, now, the connected CI system will do all the work out of the box. You only need to open a pull request with a recipe following some simple rules.
 
 # How to submit a Pull Request
+
+  ## Requirements
+  
+Make sure you are using the latest [Conan client](https://conan.io/downloads) version, the recipes might evolve introducing features of the newer Conan releases.
 
   ## Quick way
   

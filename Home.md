@@ -4,7 +4,7 @@ The [conan-center-index](https://github.com/conan-io/conan-center-index) (this r
 
 To contribute with a Conan recipe into the `conan-center` repository you can submit a [Pull Request](https://github.com/conan-io/conan-center-index/pulls) to the **master branch** of this repository. The connected **continuous integration system** will generate the binary packages automatically.
 
-**IMPORTANT**: Currently the `conan-center-index` is in a private Beta stage, you have to be whitelisted, otherwise the PR won't build the packages. You can request access to the public Beta opening an [issue](https://github.com/conan-io/conan-center-index/issues). 
+**IMPORTANT**: Currently the `conan-center-index` is in a private Beta stage, you need to be whitelisted in the system, otherwise the PR won't build the packages. You can request access to the public Beta opening an [issue](https://github.com/conan-io/conan-center-index/issues). 
 
 The CI system will also report with messages in the PR any error in the process, even linking to the logs to see more details and debug.
 

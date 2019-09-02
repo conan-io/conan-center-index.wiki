@@ -8,7 +8,7 @@ To contribute with a Conan recipe into the `conan-center` repository you can sub
 
 The CI system will also report with messages in the PR any error in the process, even linking to the logs to see more details and debug.
 
-The Bintray [conan-center](https://bintray.com/conan/conan-center) repository contains recipes and packages contributed using the previous mechanism of doing `inclusion request` on the Bintray platform. All the package recipes will be adapted and migrated to this new mechanism, in addition to the new contributions we receive.
+Currently, the Bintray [conan-center](https://bintray.com/conan/conan-center) repository, contains recipes and packages contributed using the `inclusion request` mechanism of the Bintray platform. All the package recipes will be adapted and migrated to this new flow based on a `Pull Request`.
 
 The references of the recipes won't contain the `user/channel` part. You will be able to install them specifying only `library_name/version` as a requirement, omitting the `@user/channel` part. (Conan >= 1.18).
 

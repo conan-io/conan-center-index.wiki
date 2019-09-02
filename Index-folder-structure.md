@@ -69,7 +69,7 @@ versions:
 
 ### 2. Create the conanfile.py and `test_package`
 
-    In the folder/s created in the previous step, you have to create the `conanfile.py` and a [test_package](https://docs.conan.io/en/latest/creating_packages/getting_started.html#the-test-package-folder) folder.
+   In the folder/s created in the previous step, you have to create the `conanfile.py` and a [test_package](https://docs.conan.io/en/latest/creating_packages/getting_started.html#the-test-package-folder) folder.
 
 ### 3. Create the `conandata.yml`
 

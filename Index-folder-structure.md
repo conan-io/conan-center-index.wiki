@@ -1,6 +1,6 @@
 ## The `recipes` folder
 
-This repository has a [recipes](https://github.com/conan-io/conan_index/tree/master/recipes) that contains a subfolder for each library. 
+This repository has a [recipes](https://github.com/conan-io/conan-center-index/tree/master/recipes) that contains a subfolder for each library. 
 The recipes for all the different versions of the same library will be in the same recipe folder, e.g:
 
 ```

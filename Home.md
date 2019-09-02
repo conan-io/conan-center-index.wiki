@@ -62,7 +62,7 @@ Sometimes the CI will post a message reporting that some of the configurations f
          
   ## Manual way
 
-  You can do all the process manually, without any tool, take a look at the [Index folder structure page](https://github.com/conan-io/conan_index/wiki/Index-folder-structure) to know the needed files in a Pull Request.
+  You can do all the process manually, without any tool, take a look at the [Index folder structure page](https://github.com/conan-io/conan-center-index/wiki/Index-folder-structure) to know the needed files in a Pull Request.
 
   To try your recipe locally you can:
      

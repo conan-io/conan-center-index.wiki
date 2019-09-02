@@ -69,7 +69,7 @@ Sometimes the CI will post a message reporting that some of the configurations f
   - Install the hook manually: 
   
 ```
-    $ conan config install https://github.com/conan-io/hooks -sf hooks -tf hooks
+    $ conan config install https://github.com/conan-io/hooks.git -sf hooks -tf hooks
     $ conan config set hooks.conan-center
 ```
 

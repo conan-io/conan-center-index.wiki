@@ -81,11 +81,11 @@ The system supports to use the same recipe for several versions of the library a
 
   ```
   versions:
-    1.1.0:
+    "1.1.0":
       folder: all
-    1.1.1:
+    "1.1.1":
       folder: all
-    1.1.2:
+    "1.1.2":
       folder: all
   ```
 
@@ -103,10 +103,10 @@ The system supports to use the same recipe for several versions of the library a
 
 ```
 sources:
-  1.1.0:
+  "1.1.0":
     url: "https://www.url.org/source/mylib-1.0.0.tar.gz"
     sha256: "8c48baf3babe0d505d16cfc0cf272589c66d3624264098213db0fb00034728e9"
-  1.1.1:
+  "1.1.1":
     url: "https://www.url.org/source/mylib-1.0.1.tar.gz"
     sha256: "15b6393c20030aab02c8e2fe0243cb1d1d18062f6c095d67bca91871dc7f324a"
 ```

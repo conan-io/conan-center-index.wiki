@@ -1,3 +1,3 @@
-- [Home](https://github.com/conan-io/conan_index/wiki)
+- [Home](https://github.com/conan-io/conan-center-index/wiki)
 - [Supported platforms and configurations](https://github.com/conan-io/conan-center-index/wiki/Supported-Platforms-And-Configurations)
 - [Error Knowledge Base](https://github.com/conan-io/conan-center-index/wiki/Error-Knowledge-Base)

@@ -1,3 +1,3 @@
 - [Home](https://github.com/conan-io/conan_index/wiki)
-- [Index Folder Structure](https://github.com/conan-io/conan-center-index/wiki/Index-folder-structure)
+- [Supported platforms and configurations](https://github.com/conan-io/conan-center-index/wiki/Supported-Platforms-And-Configurations)
 - [Error Knowledge Base](https://github.com/conan-io/conan-center-index/wiki/Error-Knowledge-Base)

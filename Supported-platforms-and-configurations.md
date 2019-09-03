@@ -1,5 +1,5 @@
-For a C++ library (with ``shared`` option) the system is generating 106 binary packages.
-For a pure C library (with ``shared`` option but without ``compiler.libcxx``) the system generates 90 binary packages.
+- For a **C++** library (with ``shared`` option) the system is generating **106** binary packages.
+- For a **pure C** library (with ``shared`` option but without ``compiler.libcxx``) the system generates **90** binary packages.
 
 
 ## Windows

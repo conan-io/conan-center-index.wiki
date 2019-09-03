@@ -1,82 +1,143 @@
 # Conan Center Index Repository
 
-**IMPORTANT**: The `conan-center-index` is in private Beta stage, your Github username needs to be whitelisted in the system, otherwise the PR won't build the packages. You can request access to the public Beta opening an [issue](https://github.com/conan-io/conan-center-index/issues).
+**IMPORTANT**: The `conan-center-index` is in private Beta stage, your Github username needs to be whitelisted in the system, otherwise the CI system won't build the packages. You can request access to the early access program by commenting on this [issue](https://github.com/conan-io/conan-center-index/issues/4).
 
 The [conan-center-index](https://github.com/conan-io/conan-center-index) (this repository) contains recipes for the [conan-center](https://bintray.com/conan/conan-center) repository.
 
-To contribute with a Conan recipe into the `conan-center` repository you can submit a [Pull Request](https://github.com/conan-io/conan-center-index/pulls) to the **master branch** of this repository. The connected **continuous integration system** will generate the binary packages automatically.
+To contribute with a Conan recipe into the `conan-center` repository you can submit a [Pull Request](https://github.com/conan-io/conan-center-index/pulls) to the **master branch** of this repository. The connected **continuous integration system** will generate binary packages automatically for the most common platforms and compilers. See (this page)[PENDING LINK: FIND TEXT AT THE END OF THIS DOCUMENT] to know the generated configurations. For a C++ library, the system is currently generating 200 binary packages.
 
 The CI system will also report with messages in the PR any error in the process, even linking to the logs to see more details and debug.
 
-Currently, the Bintray [conan-center](https://bintray.com/conan/conan-center) repository, contains recipes and packages contributed using the `inclusion request` mechanism of the Bintray platform. All the package recipes will be adapted and migrated to this new flow based on a `Pull Request`.
+When pull requests are merged, the CI generated package binaries will be uploaded to Conan-center. These packages won't contain the `@user/channel` part. You will be able to install them specifying only `library_name/version` as a requirement, omitting the `@user/channel` part. (Conan >= 1.18).
 
-The references of the recipes won't contain the `user/channel` part. You will be able to install them specifying only `library_name/version` as a requirement, omitting the `@user/channel` part. (Conan >= 1.18).
+Previously existing packages in Conan-center, with the full reference including `@user/channel` will still be available, but the previous process of “inclusion request” for getting them into Conan-center is now deprecated, and new contributions should follow this guide. Those packages will be gradually contributed to this repo to generate new binaries without the `@user/channel`. 
 
-This process of contributing to the conan central repository is much easier for the community, previously it was needed to set up the CI services like Travis, Appveyor or Azure to contribute on Bintray with the binary packages, now, the connected CI system will do all the work out of the box. You only need to open a pull request with a recipe following some simple rules.
 
-# How to submit a Pull Request
 
-  ## Requirements
-  
+
+
+
+## How to submit a Pull Request
+
+### Before start
+
 Make sure you are using the latest [Conan client](https://conan.io/downloads) version, the recipes might evolve introducing features of the newer Conan releases.
+ 
 
-  ## Quick way
-  
-  The easier way is to install the `conan-index-tools` package that will create for us the needed files and folders for the new recipe.
+### The recipe folder
 
-  1. [Fork this repository on github](https://github.com/conan-io/conan-center-index/fork)
-  2. Install the `conan-index-tools`:
-   
-    pip install conan-index-tools
-  
-  3. Create a clean branch:
-      - `git checkout -b feature/my_recipe`
-      - Note: You can submit only 1 recipe per pull request.
-  4. Create a new recipe or a version:
-      - Run `cit new .` and follow the wizard. (The "." is the folder with the checkout of the fork)
-      - Edit or create the `conanfile.py` and a `test_package` folder for the recipe. Remember to adjust the `source()` method to get the download URL from the [self.conan_data](https://github.com/conan-io/conan-center-index/wiki/Index-folder-structure#3-create-the-conandatayml):
+Create a new subfolder in the [recipes](https://github.com/conan-io/conan-center-index/tree/master/recipes) folder with the name of the package in lowercase.
+
+e.g:
 
 ```
-def source(self):
-    tools.get(**self.conan_data["sources"][self.version])
+.
++-- recipes
+|   +-- zlib
+|       +-- 1.2.8
+|           +-- conanfile.py
+|           +-- test_package
+|       +-- 1.2.11
+|           +-- conanfile.py
+|           +-- test_package
 ```
 
-  5. Test the recipe locally:
-       - Install the `conan-center` hook:
+### The version folder/s
 
-       `$ cit setup` (You can disable it later with `cit setup --clean`)
+The system supports to use the same recipe for several versions of the library and also to create different recipes for different versions
 
-       - To create a package for your default configuration:
+- **1 version => 1 recipe**
 
-       `$ cit run . lib/1.0`
+  When the recipes change significantly between different library versions and reusing the recipe is not worth it, you can create a folder for each version and create inside both the “conanfile.py” and the “test_package” folder:
 
-       - To create a package for another configuration:
+  ```
+  .
+  +-- recipes
+  |   +-- zlib
+  |       +-- 1.2.8
+  |           +-- conanfile.py
+  |           +-- test_package
 
-       `$ cit run . lib/1.0 --profile path/to/profile`
+  ```
 
-  6. Submitting a Pull Request to the **master branch**. You will receive some messages from the CI system about errors or success. Once the build is green, the Pull Request will be reviewed, feedback provided and eventually merged.
 
-Sometimes the CI will post a message reporting that some of the configurations failed, for example, a build on Linux x86. You will find a link to the profile that failed. You can use the `cit run . lib/1.0 --profile_url xxx`.
-    
-       `$ cit run . lib/1.0` --profile_url https://xxxx 
-         
-  ## Manual way
+- **N versions => 1 recipe**
+  
+   Create a folder named `all` (just a convention) and put both the “conanfile.py” and the “test_package” folder there. With this approach, the “conanfile.py” won’t declare the `version` attribute.
 
-  You can do all the process manually, without any tool, take a look at the [Index folder structure page](https://github.com/conan-io/conan-center-index/wiki/Index-folder-structure) to know the needed files in a Pull Request.
+   You will need to create a `config.yml` file to declare the matching between the versions and the folders. e.g:
 
-  To try your recipe locally you can:
+  ```
+  .
+  +-- recipes
+  |   +-- mylibrary
+  |       +-- all
+  |           +-- conanfile.py
+  |           +-- test_package
+          +-- config.yml
+  ```
+
+  **config.yml** file
+
+  ```
+  versions:
+    1.1.0:
+      folder: all
+    1.1.1:
+      folder: all
+    1.1.2:
+      folder: all
+  ```
+
+- **N versions => M recipes**
+
+   This is the same approach as the previous one, you can use one recipe for a range of versions and a different one for another range of versions. Create the `config.yml` file and declare the folder for each version.
+
+### The conanfile.py and `test_package` folder
+
+   In the folder/s created in the previous step, you have to create the `conanfile.py` and a [test_package](https://docs.conan.io/en/latest/creating_packages/getting_started.html#the-test-package-folder) folder.
+
+### The `conandata.yml`
+
+   In the same directory than the `conanfile.py`, create a file named `conandata.yml`. This file has to be used in the recipe to indicate the origins of the source code. It must have an entry for each version, indicating the `URL` for downloading the source code and a checksum.
+
+```
+sources:
+  1.1.0:
+    url: "https://www.url.org/source/mylib-1.0.0.tar.gz"
+    sha256: "8c48baf3babe0d505d16cfc0cf272589c66d3624264098213db0fb00034728e9"
+  1.1.1:
+    url: "https://www.url.org/source/mylib-1.0.1.tar.gz"
+    sha256: "15b6393c20030aab02c8e2fe0243cb1d1d18062f6c095d67bca91871dc7f324a"
+```
+
+You must specify one or more checksums, being also valid `md5`, `sha1` or `sha256`.
+If your sources are on GitHub, you can copy the link of the "Download ZIP" located in the "Clone or download" repository, make sure you are in the correct branch or TAG.
+
+Then in your `conanfile.py` method, it has to be used to download the sources:
+
+```
+ def source(self):
+     tools.get(**self.conan_data["sources"][self.version])
+```
+
+
+
+### Test the recipe locally
      
-  - Install the hook manually: 
+ The system will use the [conan-center hook](https://github.com/conan-io/hooks.git) to perform some quality checks. You can install the hook running: 
   
 ```
     $ conan config install https://github.com/conan-io/hooks.git -sf hooks -tf hooks
     $ conan config set hooks.conan-center
 ```
 
-   - Export the env var `CONAN_HOOK_ERROR_LEVEL=40` in order to fail if an error from the hook is reported.
-   - Call `conan create lib/1.0@cbot/stable` in the folder of the recipe using the profile you want to test. 
+  The hook will show error messages but the `conan create` won’t fail unless you export the environment variable `CONAN_HOOK_ERROR_LEVEL=40`. 
 
-# Debugging failed builds
+Call `conan create lib/1.0` in the folder of the recipe using the profile you want to test. 
+
+### Debugging failed builds
 
    Go to the [Error Knowledge Base](https://github.com/conan-io/conan-center-index/wiki/Error-Knowledge-Base) page to know more.
    
+

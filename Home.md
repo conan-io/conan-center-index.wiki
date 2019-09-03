@@ -134,7 +134,7 @@ Then in your `conanfile.py` method, it has to be used to download the sources:
 
   The hook will show error messages but the `conan create` won’t fail unless you export the environment variable `CONAN_HOOK_ERROR_LEVEL=40`. 
 
-Call `conan create lib/1.0` in the folder of the recipe using the profile you want to test. 
+Call `conan create . lib/1.0@` in the folder of the recipe using the profile you want to test. 
 
 ### Debugging failed builds
 

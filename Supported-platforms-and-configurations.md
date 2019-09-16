@@ -14,7 +14,7 @@
 
 - GCC versions 4.9, 5, 6, 7, 8
 - Clang versions 3.9, 4.0, 5.0, 6.0, 7.0
-- Libstdc++ and Libstdc++11 (When C++)
+- Libstdc++, Libstdc++11 (When C++) and Libc++ (When clang and c++)
 - Architectures: x86_64
 - Shared/Static (option “shared” in the recipe when available)
 

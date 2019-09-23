@@ -128,6 +128,10 @@ It is only allowed to put build files in `builddirs` because the generators migh
 
 For the same reasons explained at [KB-H016](#KB-H016) it is not allowed to package `*.pc` files.
 
+**<a name="KB-H021">#KB-H021</a>: "MS RUNTIME FILES"**
+
+For the legal reasons, and in order to reduce the size of packages, it's not allowed to package Microsoft Visual Studio runtime libraries, such as `msvcr80.dll`, `msvcp80.dll`, `vcruntime140.dll` and so on.
+
 ## Errors from the CI (KB-Cxxx)
 
 PENDING

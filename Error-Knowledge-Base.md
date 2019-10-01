@@ -1,22 +1,22 @@
 ## Errors from the conan-center hook (KB-Hxxx)
 
-**<a name="KB-H001">#KB-H001</a>: "DEPRECATED GLOBAL CPPSTD"**
+#### **<a name="KB-H001">#KB-H001</a>: "DEPRECATED GLOBAL CPPSTD"**
 
 `Conan > 1.15` deprecated the usage of the global ``cppstd`` setting in favor of ``compiler.cppstd``. As a subsetting of the compiler, it shouldn't be declared in the `conanfile.py`.
 
-**<a name="KB-H002">#KB-H002</a>: "REFERENCE LOWERCASE"**
+#### **<a name="KB-H002">#KB-H002</a>: "REFERENCE LOWERCASE"**
 
 The package names in conan-center have to be lowercase. e.g: ``zlib/1.2.8``
 
-**<a name="KB-H003">#KB-H003</a>: "RECIPE METADATA"**
+#### **<a name="KB-H003">#KB-H003</a>: "RECIPE METADATA"**
 
 The recipe has to declare the following fields: [url](https://docs.conan.io/en/latest/reference/conanfile/attributes.html#url), [license](https://docs.conan.io/en/latest/reference/conanfile/attributes.html#license) and [description](https://docs.conan.io/en/latest/reference/conanfile/attributes.html#description).
 
-**<a name="KB-H005">#KB-H005</a>: "HEADER_ONLY, NO COPY SOURCE"**
+#### **<a name="KB-H005">#KB-H005</a>: "HEADER_ONLY, NO COPY SOURCE"**
 
 If the recipe calls `self.info.header_only()` in the `package_id()` method and doesn't declare settings, it should use the [no_copy_source](https://docs.conan.io/en/latest/reference/conanfile/attributes.html#no-copy-source) attribute to avoid unnecessary copies of the source code.
 
-**<a name="KB-H006">#KB-H006</a>: "FPIC OPTION"**
+#### **<a name="KB-H006">#KB-H006</a>: "FPIC OPTION"**
 
 The recipe is not for a header-only library and should have an `fPIC` option:
 
@@ -28,7 +28,7 @@ class SomeRecipe(ConanFile):
     default_options = {"fPIC": True}
 ```
 
-**<a name="KB-H007">#KB-H007</a>: "FPIC MANAGEMENT"**
+#### **<a name="KB-H007">#KB-H007</a>: "FPIC MANAGEMENT"**
 
 The recipe declares `fPIC` but doesn't remove the option for Windows (where it doesn't make sense).
 
@@ -41,16 +41,16 @@ class SomeRecipe(ConanFile):
             del self.options.fPIC
 ```
 
-**<a name="KB-H008">#KB-H008</a>: "VERSION RANGES"**
+#### **<a name="KB-H008">#KB-H008</a>: "VERSION RANGES"**
 
 It is not allowed to use version ranges for the recipes in Conan center, where the dependency graph should be deterministic.
 
 
-**<a name="KB-H009">#KB-H009</a>: "RECIPE FOLDER SIZE"**
+#### **<a name="KB-H009">#KB-H009</a>: "RECIPE FOLDER SIZE"**
 
 The recipe folder (including the `test_package` folder) cannot exceed 256KB.
 
-**<a name="KB-H010">#KB-H010</a>: "IMMUTABLE SOURCES"**
+#### **<a name="KB-H010">#KB-H010</a>: "IMMUTABLE SOURCES"**
 
 Create a file `conandata.yml` in the recipe folder containing the source code origins:
 
@@ -73,7 +73,7 @@ class SomeRecipe(ConanFile):
         tools.get(**self.conan_data["sources"][self.version])
 ```
 
-**<a name="KB-H011">#KB-H011</a>: "LIBCXX MANAGEMENT"**
+#### **<a name="KB-H011">#KB-H011</a>: "LIBCXX MANAGEMENT"**
 
 If the library is detected as a pure C library (sources doesn't conatain any file with the following extensions: ["cc", "cpp", "cxx", "c++m", "cppm", "cxxm", "h++", "hh", "hxx", "hpp"]) then it has to remove the `compiler.libcxx` subsetting, because the cpp standard library shouldn't affect the binary ID:
 
@@ -85,24 +85,24 @@ class SomeRecipe(ConanFile):
         del self.settings.compiler.libcxx
 ```
 
-**<a name="KB-H012">#KB-H012</a>: "PACKAGE LICENSE"**
+#### **<a name="KB-H012">#KB-H012</a>: "PACKAGE LICENSE"**
 
 The binary packages should contain a folder named `licenses` containing the contents (library, tool, etc) license/s.
 
-**<a name="KB-H013">#KB-H013</a>: "DEFAULT PACKAGE LAYOUT"**
+#### **<a name="KB-H013">#KB-H013</a>: "DEFAULT PACKAGE LAYOUT"**
 
 The binary packages shouldn't contain any other files or folder except the following: `["lib", "bin", "include", "res", "licenses"]`. If you are packaging an application put all the contents inside the `bin` folder.
 
 
-**<a name="KB-H014">#KB-H014</a>: "MATCHING CONFIGURATION"**
+#### **<a name="KB-H014">#KB-H014</a>: "MATCHING CONFIGURATION"**
 
 The binary package contains some file that not corresponds to the configuration of the package, for example, binary libraries for a header-only library, a DLL file when the `settings.os != Windows` and so on. The error message will contain information about the offending file.
 
-**<a name="KB-H015">#KB-H015</a>: "SHARED ARTIFACTS"**
+#### **<a name="KB-H015">#KB-H015</a>: "SHARED ARTIFACTS"**
 
 The binary package is shared (self.options.shared == True) but there is no `dll`, `so` or `dylib` files inside the package.
 
-**<a name="KB-H016">#KB-H016</a>: "CMAKE-MODULES-CONFIG-FILES"**
+#### **<a name="KB-H016">#KB-H016</a>: "CMAKE-MODULES-CONFIG-FILES"**
 
 The binary package cannot contain module or config CMake files ("Find*.cmake", "*Config.cmake",                                                                   "*-config.cmake").
 
@@ -111,24 +111,24 @@ In order to make sure that the package will be consumed with any build-system, c
 
 The consumers of the package will be able to consume the packages using a specific [generators](https://docs.conan.io/en/latest/using_packages/conanfile_txt.html#generators) for the build system they use.
 
-**<a name="KB-H017">#KB-H017</a>: "PDB FILES NOT ALLOWED"**
+#### **<a name="KB-H017">#KB-H017</a>: "PDB FILES NOT ALLOWED"**
 
 Because of the big size of the PDF files and the issues using them changing the original folders, the PDB files are not allowed to be packaged.
 
-**<a name="KB-H018">#KB-H018</a>: "LIBTOOL FILES PRESENCE"**
+#### **<a name="KB-H018">#KB-H018</a>: "LIBTOOL FILES PRESENCE"**
 
 Packaging libtool files (*.la) instead of library files (*.a) is not allowed.
 
-**<a name="KB-H0119">#KB-H019</a>: "CMAKE FILE NOT IN BUILD FOLDERS"**
+#### **<a name="KB-H0119">#KB-H019</a>: "CMAKE FILE NOT IN BUILD FOLDERS"**
 
 Some file with `*.cmake` extension has been found in a folder not declared in `cpp_info.builddirs`.
 It is only allowed to put build files in `builddirs` because the generators might be able to include them when needed, but only if they are located in well known paths.
 
-**<a name="KB-H020">#KB-H020</a>: "PC-FILES"**
+#### **<a name="KB-H020">#KB-H020</a>: "PC-FILES"**
 
 For the same reasons explained at [KB-H016](#KB-H016) it is not allowed to package `*.pc` files.
 
-**<a name="KB-H021">#KB-H021</a>: "MS RUNTIME FILES"**
+#### **<a name="KB-H021">#KB-H021</a>: "MS RUNTIME FILES"**
 
 For the legal reasons, and in order to reduce the size of packages, it's not allowed to package Microsoft Visual Studio runtime libraries, such as `msvcr80.dll`, `msvcp80.dll`, `vcruntime140.dll` and so on.
 

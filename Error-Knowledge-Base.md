@@ -134,7 +134,16 @@ For the legal reasons, and in order to reduce the size of packages, it's not all
 
 #### **<a name="KB-H023">#KB-H023</a>: "EXPORT RECIPE"**
 
-Recipe package should not contain a license file, as all recipes are under the same license type. There is a complete explanation on [FAQ](https://github.com/conan-io/conan-center-index/wiki/FAQ#should-recipes-export-a-recipes-license).
+Recipe package should not contain a license file, as all recipes are under the same license type.
+
+```
+class SomeRecipe(ConanFile):
+    ...
+
+    exports = "LICENSE.md" # not allowed
+```
+
+There is a complete explanation on [FAQ](https://github.com/conan-io/conan-center-index/wiki/FAQ#should-recipes-export-a-recipes-license).
 
 ## Errors from the CI (KB-Cxxx)
 

@@ -178,6 +178,11 @@ class SomeRecipe(ConanFile):
     ...
 ```
 
+#### **<a name="KB-H027">#KB-H027</a>: "CONAN CENTER INDEX URL"**
+
+The attribute `url` should point to the address where the recipe is located.
+The current Conan Center Index address is https://github.com/conan-io/conan-center-index
+
 ## Errors from the CI (KB-Cxxx)
 
 PENDING

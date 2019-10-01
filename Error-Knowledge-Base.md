@@ -145,6 +145,39 @@ class SomeRecipe(ConanFile):
 
 There is a complete explanation on [FAQ](https://github.com/conan-io/conan-center-index/wiki/FAQ#should-recipes-export-a-recipes-license).
 
+#### **<a name="KB-H025">#KB-H025</a>: "META LINES"**
+
+Some specific metadata are not allowed in Conan recipes:
+
+- ![Shebang](https://en.wikipedia.org/wiki/Shebang_(Unix)) to specify Python version:
+
+```
+#!/usr/bin/env python  # not allowed
+#!/usr/local/bin/python  # not allowed
+
+class SomeRecipe(ConanFile):
+    ...
+```
+
+- [Vim](https://www.vim.org/) configuration:
+
+```
+# vim: tabstop=8 expandtab shiftwidth=4 softtabstop=4 # not allowed
+
+class SomeRecipe(ConanFile):
+    ...
+```
+
+- Encoding:
+
+```
+# -*- coding: utf-8 -*-  # not allowed
+# coding=utf-16          # not allowed
+
+class SomeRecipe(ConanFile):
+    ...
+```
+
 ## Errors from the CI (KB-Cxxx)
 
 PENDING

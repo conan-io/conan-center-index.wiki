@@ -1,8 +1,8 @@
 ## Errors from the conan-center hook (KB-Hxxx)
 
-**<a name="KB-H001">#KB-H001</a>: "DEPRECATED GLOBAL CPPSTD"** 
+**<a name="KB-H001">#KB-H001</a>: "DEPRECATED GLOBAL CPPSTD"**
 
-`Conan > 1.15` deprecated the usage of the global ``cppstd`` setting in favor of ``compiler.cppstd``. As a subsetting of the compiler, it shouldn't be declared in the `conanfile.py`.  
+`Conan > 1.15` deprecated the usage of the global ``cppstd`` setting in favor of ``compiler.cppstd``. As a subsetting of the compiler, it shouldn't be declared in the `conanfile.py`.
 
 **<a name="KB-H002">#KB-H002</a>: "REFERENCE LOWERCASE"**
 
@@ -49,7 +49,7 @@ It is not allowed to use version ranges for the recipes in Conan center, where t
 **<a name="KB-H009">#KB-H009</a>: "RECIPE FOLDER SIZE"**
 
 The recipe folder (including the `test_package` folder) cannot exceed 256KB.
-           
+
 **<a name="KB-H010">#KB-H010</a>: "IMMUTABLE SOURCES"**
 
 Create a file `conandata.yml` in the recipe folder containing the source code origins:
@@ -60,7 +60,7 @@ Create a file `conandata.yml` in the recipe folder containing the source code or
 sources:
   1.2.0:
     url: "http://downloads.sourceforge.net/project/mylib/1.2.0/sources.tar.gz"
-    sha256: "36658cb768a54c1d4dec43c3116c27ed893e88b02ecfcb44f2166f9c0b7f2a0d" 
+    sha256: "36658cb768a54c1d4dec43c3116c27ed893e88b02ecfcb44f2166f9c0b7f2a0d"
 ```
 
 Then in the recipe, you can access the data to download the URL and validate the checksum doing:
@@ -97,7 +97,7 @@ The binary packages shouldn't contain any other files or folder except the follo
 **<a name="KB-H014">#KB-H014</a>: "MATCHING CONFIGURATION"**
 
 The binary package contains some file that not corresponds to the configuration of the package, for example, binary libraries for a header-only library, a DLL file when the `settings.os != Windows` and so on. The error message will contain information about the offending file.
-          
+
 **<a name="KB-H015">#KB-H015</a>: "SHARED ARTIFACTS"**
 
 The binary package is shared (self.options.shared == True) but there is no `dll`, `so` or `dylib` files inside the package.
@@ -106,8 +106,8 @@ The binary package is shared (self.options.shared == True) but there is no `dll`
 
 The binary package cannot contain module or config CMake files ("Find*.cmake", "*Config.cmake",                                                                   "*-config.cmake").
 
-The package shouldn't contain specific build-system files to inform to the consumers how to link with it. 
-In order to make sure that the package will be consumed with any build-system, conan-center repository encourages to declare a `def package_info(self)` method with all the needed information about the package. 
+The package shouldn't contain specific build-system files to inform to the consumers how to link with it.
+In order to make sure that the package will be consumed with any build-system, conan-center repository encourages to declare a `def package_info(self)` method with all the needed information about the package.
 
 The consumers of the package will be able to consume the packages using a specific [generators](https://docs.conan.io/en/latest/using_packages/conanfile_txt.html#generators) for the build system they use.
 
@@ -131,6 +131,10 @@ For the same reasons explained at [KB-H016](#KB-H016) it is not allowed to packa
 **<a name="KB-H021">#KB-H021</a>: "MS RUNTIME FILES"**
 
 For the legal reasons, and in order to reduce the size of packages, it's not allowed to package Microsoft Visual Studio runtime libraries, such as `msvcr80.dll`, `msvcp80.dll`, `vcruntime140.dll` and so on.
+
+**<a name="KB-H023">#KB-H023</a>: "EXPORT RECIPE"**
+
+Recipe package should not contain a license file, as all recipes are under the same license type. There is a complete explanation on [FAQ](https://github.com/conan-io/conan-center-index/wiki/FAQ#should-recipes-export-a-recipes-license).
 
 ## Errors from the CI (KB-Cxxx)
 

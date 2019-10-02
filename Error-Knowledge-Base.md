@@ -191,11 +191,6 @@ class SomeRecipe(ConanFile):
     ...
 ```
 
-#### **<a name="KB-H027">#KB-H027</a>: "CONAN CENTER INDEX URL"**
-
-The attribute `url` should point to the address where the recipe is located.
-The current Conan Center Index address is https://github.com/conan-io/conan-center-index
-
 #### **<a name="KB-H028">#KB-H028</a>: "CMAKE MINIMUM VERSION"**
 
 All CMake files added to recipe package should contain a minimal version available in the file:

@@ -145,19 +145,6 @@ class SomeRecipe(ConanFile):
 
 There is a complete explanation on [FAQ](https://github.com/conan-io/conan-center-index/wiki/FAQ#should-recipes-export-a-recipes-license).
 
-#### **<a name="KB-H024">#KB-H024</a>: "TEST PACKAGE - RUN ENVIRONMENT"**
-
-The [test_package](https://docs.conan.io/en/latest/creating_packages/getting_started.html#the-test-package-folder) folder is required for every recipe in Conan Center Index. Also, [RunEnvironment](https://docs.conan.io/en/latest/reference/build_helpers/run_environment.html#runenvironment) is no longer needed. It has been integrated by [run_environment](https://docs.conan.io/en/latest/devtools/running_packages.html#running-from-packages).
-
-```
-# test_package/conanfile.py
-class TestConan(ConanFile):
-    settings = "os", "compiler", "build_type", "arch"
-
-    def test(self):
-        self.run("bin/test", run_environment=True)
-```
-
 ## Errors from the CI (KB-Cxxx)
 
 PENDING

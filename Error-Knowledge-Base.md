@@ -158,39 +158,6 @@ class TestConan(ConanFile):
         self.run("bin/test", run_environment=True)
 ```
 
-#### **<a name="KB-H025">#KB-H025</a>: "META LINES"**
-
-Some specific metadata are not allowed in Conan recipes:
-
-- ![Shebang](https://en.wikipedia.org/wiki/Shebang_(Unix)) to specify Python version:
-
-```
-#!/usr/bin/env python  # not allowed
-#!/usr/local/bin/python  # not allowed
-
-class SomeRecipe(ConanFile):
-    ...
-```
-
-- [Vim](https://www.vim.org/) configuration:
-
-```
-# vim: tabstop=8 expandtab shiftwidth=4 softtabstop=4 # not allowed
-
-class SomeRecipe(ConanFile):
-    ...
-```
-
-- Encoding:
-
-```
-# -*- coding: utf-8 -*-  # not allowed
-# coding=utf-16          # not allowed
-
-class SomeRecipe(ConanFile):
-    ...
-```
-
 #### **<a name="KB-H028">#KB-H028</a>: "CMAKE MINIMUM VERSION"**
 
 All CMake files added to recipe package should contain a minimal version available in the file:

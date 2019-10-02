@@ -158,20 +158,6 @@ class TestConan(ConanFile):
         self.run("bin/test", run_environment=True)
 ```
 
-#### **<a name="KB-H028">#KB-H028</a>: "CMAKE MINIMUM VERSION"**
-
-All CMake files added to recipe package should contain a minimal version available in the file:
-
-```cmake
-# CMakeLists.txt
-cmake_minimum_required(VERSION 2.8.11)
-project(conanwrapper)
-
-...
-```
-
-This requirement is also valid for the `test_package`.
-
 ## Errors from the CI (KB-Cxxx)
 
 PENDING

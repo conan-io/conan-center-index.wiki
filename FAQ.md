@@ -16,6 +16,20 @@ Recipes should stick to the original name of a library as much as possible. For 
 
 In the case of spaces in the name, the most common approach is to use `_` as done in `xz_utils`.
 
+## Why are CMake find/config files and pkg-config files not packaged?
+
+We know that using `find_package()` and relying on the CMake behavior to find the dependencies is something that should be avoided in favor of the information provided by the package manager.
+
+Conan has an abstraction over the packages build system and description by using [generators](https://docs.conan.io/en/latest/reference/generators.html). Those generators translate the information of the dependency graph and create a suitable file that can be consumed by your build system.
+
+In the past, we have found that the logic of some of the CMake's find/config or pkg-config files can lead to broken scenarios with other dependencies and hardcoded paths that would make the package broken when shared and consumed.
+
+Thus, we believe that Conan already provides ways to consume those packages in the same way by using generators like [cmake_find_package](https://docs.conan.io/en/latest/reference/generators/cmake_find_package.html)* or [pkg_config](https://docs.conan.io/en/latest/reference/generators/pkg_config.html). That way all the information is consistent in the graph and you also point to the exact dependency package you want to use.
+
+Finally, by not allowing these files we make packages agnostic to the consumer as the logic of those files is not in the package but in the way the consumer wants the information.
+
+\* Take a look at the integrations section to learn more: https://docs.conan.io/en/latest/integrations/build_system/cmake/cmake_find_package_generator.html
+
 ## Should recipes export a recipe's license?
 
 No, recipes do not need to export a recipe license. Recipes and all files contributed to this repository are licensed under the license in the root of the repository. Using any recipe from this repository or directly from conan-center implies the same licensing.

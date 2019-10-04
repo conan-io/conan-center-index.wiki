@@ -21,6 +21,6 @@
 
 ## OSX
 
-- Apple-clang versions 9.0, 9.1, 10.0
+- Apple-clang versions 9.1, 10.0, 11.0 (three latest versions, we will rotate the older when a new compiler version is released)
 - Architectures: x86_64
 - Shared/Static (option “shared” in the recipe when available)

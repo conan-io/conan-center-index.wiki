@@ -113,7 +113,7 @@ The consumers of the package will be able to consume the packages using a specif
 
 #### **<a name="KB-H017">#KB-H017</a>: "PDB FILES NOT ALLOWED"**
 
-Because of the big size of the PDF files and the issues using them changing the original folders, the PDB files are not allowed to be packaged.
+Because of the big size of the PDB files and the issues using them changing the original folders, the PDB files are not allowed to be packaged.
 
 #### **<a name="KB-H018">#KB-H018</a>: "LIBTOOL FILES PRESENCE"**
 

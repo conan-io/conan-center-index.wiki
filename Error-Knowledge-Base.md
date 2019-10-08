@@ -132,6 +132,16 @@ For the same reasons explained at [KB-H016](#KB-H016) it is not allowed to packa
 
 For the legal reasons, and in order to reduce the size of packages, it's not allowed to package Microsoft Visual Studio runtime libraries, such as `msvcr80.dll`, `msvcp80.dll`, `vcruntime140.dll` and so on.
 
+#### **<a name="KB-H024">#KB-H024</a>: "TEST PACKAGE FOLDER"**
+
+The [test_package](https://docs.conan.io/en/latest/creating_packages/getting_started.html#the-test-package-folder) folder is required for every recipe in Conan Center Index. 
+
+```
+. conanfile.py
+. test_package
+  |- conanfile.py
+```
+
 #### **<a name="KB-H023">#KB-H023</a>: "EXPORT LICENSE"**
 
 A recipe should not export any license file, as all recipes are under the same license type (in the root of this repo).
@@ -147,16 +157,6 @@ There is a complete explanation in the [FAQ](https://github.com/conan-io/conan-c
 
 The attribute `url` should point to the address where the recipe is located.
 The current Conan Center Index address is https://github.com/conan-io/conan-center-index
-
-#### **<a name="KB-H024">#KB-H024</a>: "TEST PACKAGE FOLDER"**
-
-The [test_package](https://docs.conan.io/en/latest/creating_packages/getting_started.html#the-test-package-folder) folder is required for every recipe in Conan Center Index. 
-
-```
-. conanfile.py
-. test_package
-  |- conanfile.py
-```
 
 #### **<a name="KB-H029">#KB-H029</a>: "TEST PACKAGE - RUN ENVIRONMENT"**
 

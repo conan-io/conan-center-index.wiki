@@ -132,6 +132,16 @@ For the same reasons explained at [KB-H016](#KB-H016) it is not allowed to packa
 
 For the legal reasons, and in order to reduce the size of packages, it's not allowed to package Microsoft Visual Studio runtime libraries, such as `msvcr80.dll`, `msvcp80.dll`, `vcruntime140.dll` and so on.
 
+#### **<a name="KB-H023">#KB-H023</a>: "EXPORT LICENSE"**
+
+A recipe should not export any license file, as all recipes are under the same license type (in the root of this repo).
+
+class SomeRecipe(ConanFile):
+    ...
+
+    exports = "LICENSE.md" # not allowed
+
+There is a complete explanation in the [FAQ](https://github.com/conan-io/conan-center-index/wiki/FAQ#should-recipes-export-a-recipes-license).
 
 ## Errors from the CI (KB-Cxxx)
 

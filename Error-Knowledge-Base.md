@@ -148,6 +148,29 @@ There is a complete explanation in the [FAQ](https://github.com/conan-io/conan-c
 The attribute `url` should point to the address where the recipe is located.
 The current Conan Center Index address is https://github.com/conan-io/conan-center-index
 
+#### **<a name="KB-H024">#KB-H024</a>: "TEST PACKAGE FOLDER"**
+
+The [test_package](https://docs.conan.io/en/latest/creating_packages/getting_started.html#the-test-package-folder) folder is required for every recipe in Conan Center Index. 
+
+```
+. conanfile.py
+. test_package
+  |- conanfile.py
+```
+
+#### **<a name="KB-H029">#KB-H029</a>: "TEST PACKAGE - RUN ENVIRONMENT"**
+
+The [RunEnvironment()](https://docs.conan.io/en/latest/reference/build_helpers/run_environment.html#runenvironment) build helper is no longer needed in the *test_package/conanfile.py*. It has been integrated by [run_environment](https://docs.conan.io/en/latest/devtools/running_packages.html#running-from-packages) parameter.
+
+```python
+# test_package/conanfile.py
+class TestConan(ConanFile):
+    settings = "os", "compiler", "build_type", "arch"
+
+    def test(self):
+        self.run("bin/test", run_environment=True)
+```
+
 ## Errors from the CI (KB-Cxxx)
 
 PENDING

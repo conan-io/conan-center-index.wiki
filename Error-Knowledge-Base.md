@@ -191,6 +191,18 @@ class SomeRecipe(ConanFile):
 The attribute `url` should point to the address where the recipe is located.
 The current Conan Center Index address is https://github.com/conan-io/conan-center-index
 
+#### **<a name="KB-H028">#KB-H028</a>: "CMAKE MINIMUM VERSION"**
+
+All CMake files added to recipe package should contain a minimal version (Not necessarily 2.8.11, it can be any version) available in the file:
+
+```cmake
+# CMakeLists.txt
+cmake_minimum_required(VERSION 2.8.11)
+project(conanwrapper)
+
+...
+```
+
 #### **<a name="KB-H029">#KB-H029</a>: "TEST PACKAGE - RUN ENVIRONMENT"**
 
 The [RunEnvironment()](https://docs.conan.io/en/latest/reference/build_helpers/run_environment.html#runenvironment) build helper is no longer needed in the *test_package/conanfile.py*. It has been integrated by [run_environment](https://docs.conan.io/en/latest/devtools/running_packages.html#running-from-packages) parameter.

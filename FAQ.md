@@ -34,6 +34,17 @@ Finally, by not allowing these files we make packages agnostic to the consumer a
 
 No, recipes do not need to export a recipe license. Recipes and all files contributed to this repository are licensed under the license in the root of the repository. Using any recipe from this repository or directly from conan-center implies the same licensing.
 
+## Why recipes that use build tools (like CMake) that have packages in Conan Center do not use it as a build require by default?
+
+We generally consider tools like CMake as a standard tool to have installed in your system. Having the `cmake_installer` package as a build require in all the recipes that use it will be an overkill, as every build required is installed like a requirement and takes time to download. However, `cmake_installer` could be useful to use in your profile:
+
+```
+[build_requires]
+cmake_installer/....@....
+```
+
+Other packages using more unusual build tools, like `OpenSSL` using `strawberryperl`, will have the build require in the recipe as it is likely that the user that want to build it from sources will not have it installed in their system
+
 ## Is the Jenkins orchestration library publicly available?
 
 Currently, the Jenkins orchestration library for this build service is not available. We believe this solution is too specific for this purpose, as we are massively building binaries for many configurations and the main purpose of a CI system with Conan in an organization should be to rebuild only the need packages. However, we know this could be interesting for organizations in order to learn new approaches for CI flows. We will release this information and CI flow recommendations as soon as possible.

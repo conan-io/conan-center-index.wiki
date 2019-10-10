@@ -155,7 +155,7 @@ The [test_package](https://docs.conan.io/en/latest/creating_packages/getting_sta
 
 #### **<a name="KB-H025">#KB-H025</a>: "META LINES"**
 
-The following metadata lines (ans similiar) are not allowed in recipes:
+The following metadata lines (and similiar) are not allowed in recipes:
 
 - [Shebang](https://en.wikipedia.org/wiki/Shebang_(Unix)) to specify Python version:
 

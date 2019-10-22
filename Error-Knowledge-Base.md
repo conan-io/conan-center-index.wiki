@@ -216,6 +216,36 @@ class TestConan(ConanFile):
         self.run("bin/test", run_environment=True)
 ```
 
+#### **<a name="KB-H030">#KB-H030</a>: "CONANDATA.YML FORMAT"**
+
+The structure of the *conandata.yml* file should follow this schema:
+
+```yml
+sources:
+  "1.69.0":
+    url: "url1.69.0"
+    sha256: "sha1.69.0"
+  "1.70.0":
+    url: "url1.70.0"
+    sha256: "sha1.70.0"
+patches:
+  "1.70.0":
+    - patch_file: "001-1.70.0.patch"
+      base_path: "source_subfolder/1.70.0"
+    - url: "https://fake_url.com/custom.patch"
+      sha256: "sha_custom"
+      base_path: "source_subfolder"
+  "1.71.0":
+    - patch_file: "001-1.71.0.patch"
+      base_path: "source_subfolder/1.71.0"
+```
+
+Any additional field in the YAML file will raise an error.
+
+#### **<a name="KB-H031">#KB-H031</a>: "CONANDATA.YML REDUCE"**
+
+This hook re-creates the information of the *conandata.yml* file, discarding the fields not relevant to the version of the package exported. This avoids creating new recipe revisions for every new change introduced in the file.
+
 ## Errors from the CI (KB-Cxxx)
 
 PENDING

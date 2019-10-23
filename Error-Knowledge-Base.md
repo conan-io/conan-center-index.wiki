@@ -246,6 +246,3 @@ Any additional field in the YAML file will raise an error.
 
 This hook re-creates the information of the *conandata.yml* file, discarding the fields not relevant to the version of the package exported. This avoids creating new recipe revisions for every new change introduced in the file.
 
-## Errors from the CI (KB-Cxxx)
-
-PENDING

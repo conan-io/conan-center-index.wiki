@@ -239,6 +239,9 @@ patches:
     - patch_file: "001-1.71.0.patch"
       base_path: "source_subfolder/1.71.0"
 ```
+#### **<a name="KB-H037">#KB-H037</a>: "NO AUTHOR"**
+
+Since the entire community is maintaining all CCI recipes, putting just one name in a recipe is unfair, putting all names is unmanageable. All authors can be found in the Git logs.
 
 Any additional field in the YAML file will raise an error.
 

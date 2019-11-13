@@ -186,6 +186,11 @@ class SomeRecipe(ConanFile):
     ...
 ```
 
+#### **<a name="KB-H026">#KB-H026</a>: "LINTER WARNINGS"**
+
+Conan is equipped with [Python linter](https://docs.conan.io/en/latest/integrations/linting/recipe.html) which can find prone errors in your recipe.
+All warnings reported by the linter must be fixed to accept your recipe in Conan Center Index.
+
 #### **<a name="KB-H027">#KB-H027</a>: "CONAN CENTER INDEX URL"**
 
 The attribute `url` should point to the address where the recipe is located.

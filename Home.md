@@ -113,7 +113,7 @@ sources:
     sha256: "15b6393c20030aab02c8e2fe0243cb1d1d18062f6c095d67bca91871dc7f324a"
 ```
 
-You must specify one or more checksums, being also valid `md5`, `sha1` or `sha256`.
+You must specify the checksum algorithm `sha256`.
 If your sources are on GitHub, you can copy the link of the "Download ZIP" located in the "Clone or download" repository, make sure you are in the correct branch or TAG.
 
 Then in your `conanfile.py` method, it has to be used to download the sources:

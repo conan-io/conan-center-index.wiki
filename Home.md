@@ -1,6 +1,20 @@
-# Conan Center Index Repository
+# Adding Packages to ConanCenter
 
-**IMPORTANT**: The `conan-center-index` is in private Beta stage, your Github username needs to be whitelisted in the system, otherwise the CI system won't build the packages. You can request access to the early access program by commenting on this [issue](https://github.com/conan-io/conan-center-index/issues/4).
+## Join the Early Access Program
+
+The first step in adding packages to ConanCenter is requesting access to the Early Access Program. To enroll in EAP,  please send an email to info@conan.io with the subject [EAP access] or add a comment on this GitHub [issue](https://github.com/conan-io/conan-center-index/issues/4). The EAP was designed to onboard authors to the new process.
+
+With EAP, contribution of packages are now done via pull requests to the recipe found in the Github repository in https://github.com/conan-io/conan-center-index.
+
+The specific steps to add new packages are:
+* Fork the [conan-center-index](https://github.com/conan-io/conan-center-index) git repository, and then clone it.
+* Create a new folder with the Conan package recipe (conanfile.py)
+* Push to GitHub, and submit a pull request.
+* Our automated build service will build 100+ different configurations, and provide messages that indicate if there were any issues found during the pull request on GitHub.
+
+When the pull request is reviewed and merged, those packages are published to center.conan.io.
+
+## More Information about Recipes
 
 The [conan-center-index](https://github.com/conan-io/conan-center-index) (this repository) contains recipes for the [conan-center](https://bintray.com/conan/conan-center) repository.
 
@@ -10,21 +24,16 @@ To contribute with a Conan recipe into the `conan-center` repository you can sub
 
 The CI system will also report with messages in the PR any error in the process, even linking to the logs to see more details and debug.
 
-When pull requests are merged, the CI generated package binaries will be uploaded to Conan-center. These packages won't contain the `@user/channel` part. You will be able to install them specifying only `library_name/version` as a requirement, omitting the `@user/channel` part. (Conan >= 1.18.2).
+When pull requests are merged, the CI generated package binaries will be uploaded to ConanCenter. These packages won't contain the `@user/channel` part. You will be able to install them specifying only `library_name/version` as a requirement, omitting the `@user/channel` part. (Conan >= 1.21).
 
-Previously existing packages in Conan-center, with the full reference including `@user/channel` will still be available, but the previous process of “inclusion request” for getting them into Conan-center is now deprecated, and new contributions should follow this guide. Those packages will be gradually contributed to this repo to generate new binaries without the `@user/channel`. 
-
-
-
-
-
+Previously existing packages in ConanCenter, with the full reference including `@user/channel` will still be available, but the previous process of “inclusion request” for getting them into Conan-center is now deprecated, and new contributions should follow this guide. Those packages will be gradually contributed to this repo to generate new binaries without the `@user/channel`.
 
 ## How to submit a Pull Request
 
 ### Before start
 
 Make sure you are using the latest [Conan client](https://conan.io/downloads) version, the recipes might evolve introducing features of the newer Conan releases.
- 
+
 
 ### The recipe folder
 
@@ -64,7 +73,7 @@ The system supports to use the same recipe for several versions of the library a
 
 
 - **N versions => 1 recipe**
-  
+
    Create a folder named `all` (just a convention) and put both the “conanfile.py” and the “test_package” folder there. With this approach, the “conanfile.py” won’t declare the `version` attribute.
 
    You will need to create a `config.yml` file to declare the matching between the versions and the folders. e.g:
@@ -126,20 +135,20 @@ Then in your `conanfile.py` method, it has to be used to download the sources:
 
 
 ### Test the recipe locally
-     
- The system will use the [conan-center hook](https://github.com/conan-io/hooks.git) to perform some quality checks. You can install the hook running: 
-  
+
+ The system will use the [conan-center hook](https://github.com/conan-io/hooks.git) to perform some quality checks. You can install the hook running:
+
 ```
     $ conan config install https://github.com/conan-io/hooks.git -sf hooks -tf hooks
     $ conan config set hooks.conan-center
 ```
 
-  The hook will show error messages but the `conan create` won’t fail unless you export the environment variable `CONAN_HOOK_ERROR_LEVEL=40`. 
+  The hook will show error messages but the `conan create` won’t fail unless you export the environment variable `CONAN_HOOK_ERROR_LEVEL=40`.
 
-Call `conan create . lib/1.0@` in the folder of the recipe using the profile you want to test. 
+Call `conan create . lib/1.0@` in the folder of the recipe using the profile you want to test.
 
 ### Debugging failed builds
 
    Go to the [Error Knowledge Base](https://github.com/conan-io/conan-center-index/wiki/Error-Knowledge-Base) page to know more.
-   
+
 

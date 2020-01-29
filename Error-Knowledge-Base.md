@@ -20,7 +20,7 @@ If the recipe calls `self.info.header_only()` in the `package_id()` method and d
 
 The recipe is not for a header-only library and should have an `fPIC` option:
 
-```
+```python
 class SomeRecipe(ConanFile):
     ...
 
@@ -32,7 +32,7 @@ class SomeRecipe(ConanFile):
 
 The recipe declares `fPIC` but doesn't remove the option for Windows (where it doesn't make sense).
 
-```
+```python
 class SomeRecipe(ConanFile):
     ...
 
@@ -56,7 +56,7 @@ Create a file `conandata.yml` in the recipe folder containing the source code or
 
 **_recipes/lib/1.2.0/conandata.yml_**:
 
-```
+```yaml
 sources:
   1.2.0:
     url: "http://downloads.sourceforge.net/project/mylib/1.2.0/sources.tar.gz"
@@ -65,7 +65,7 @@ sources:
 
 Then in the recipe, you can access the data to download the URL and validate the checksum doing:
 
-```
+```python
 class SomeRecipe(ConanFile):
     ...
 
@@ -77,7 +77,7 @@ class SomeRecipe(ConanFile):
 
 If the library is detected as a pure C library (sources doesn't conatain any file with the following extensions: ["cc", "cpp", "cxx", "c++m", "cppm", "cxxm", "h++", "hh", "hxx", "hpp"]) then it has to remove the `compiler.libcxx` subsetting, because the cpp standard library shouldn't affect the binary ID:
 
-```
+```python
 class SomeRecipe(ConanFile):
     ...
 
@@ -136,14 +136,24 @@ For the legal reasons, and in order to reduce the size of packages, it's not all
 
 If the library is detected as a pure C library (sources doesn't conatain any file with the following extensions: ["cc", "cpp", "cxx", "c++m", "cppm", "cxxm", "h++", "hh", "hxx", "hpp"]) then it has to remove the compiler.cppstd subsetting, because the cpp standard library shouldn't affect the binary ID:
 
+```python
+class SomeRecipe(ConanFile):
+    ...
+
+    def configure(self):
+        del self.settings.compiler.cppstd
+```
+
 #### **<a name="KB-H023">#KB-H023</a>: "EXPORT LICENSE"**
 
 A recipe should not export any license file, as all recipes are under the same license type (in the root of this repo).
 
+```python
 class SomeRecipe(ConanFile):
     ...
 
     exports = "LICENSE.md" # not allowed
+```
 
 There is a complete explanation in the [FAQ](https://github.com/conan-io/conan-center-index/wiki/FAQ#should-recipes-export-a-recipes-license).
 

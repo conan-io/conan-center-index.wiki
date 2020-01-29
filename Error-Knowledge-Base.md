@@ -132,6 +132,10 @@ For the same reasons explained at [KB-H016](#KB-H016) it is not allowed to packa
 
 For the legal reasons, and in order to reduce the size of packages, it's not allowed to package Microsoft Visual Studio runtime libraries, such as `msvcr80.dll`, `msvcp80.dll`, `vcruntime140.dll` and so on.
 
+#### **<a name="KB-H022">#KB-H022</a>: "CPPSTD MANAGEMENT"**
+
+If the library is detected as a pure C library (sources doesn't conatain any file with the following extensions: ["cc", "cpp", "cxx", "c++m", "cppm", "cxxm", "h++", "hh", "hxx", "hpp"]) then it has to remove the compiler.cppstd subsetting, because the cpp standard library shouldn't affect the binary ID:
+
 #### **<a name="KB-H023">#KB-H023</a>: "EXPORT LICENSE"**
 
 A recipe should not export any license file, as all recipes are under the same license type (in the root of this repo).

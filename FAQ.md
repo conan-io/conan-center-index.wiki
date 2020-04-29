@@ -16,6 +16,8 @@ Recipes should stick to the original name of a library as much as possible. For 
 
 In the case of spaces in the name, the most common approach is to use `_` as done in `xz_utils`.
 
+For libraries with a too generic name, like `variant`, the name of the organization can be used as prefix separated by a `-`, like `mpark-variant`, `tl-expected` or `taocpp-tuple`.
+
 ## Why are CMake find/config files and pkg-config files not packaged?
 
 We know that using `find_package()` and relying on the CMake behavior to find the dependencies is something that should be avoided in favor of the information provided by the package manager.

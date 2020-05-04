@@ -269,3 +269,7 @@ The method [imports](https://docs.conan.io/en/latest/reference/conanfile/methods
 #### **<a name="KB-H037">#KB-H037</a>: "NO AUTHOR"**
 
 Since the entire community is maintaining all CCI recipes, putting just one name in a recipe is unfair, putting all names is unmanageable. All authors can be found in the Git logs.
+
+#### **<a name="KB-H044">#KB-H044</a>: "NO REQUIRES.ADD()"**
+
+Both `self.requires.add()` and `self.build_requires.add()` have been deprecated in favor of `self.requires()` and `self.build_requires()` which were introduced on Conan 1.x. Both `add()` were introduced during Conan 0.x and since Conan 1.23 they no longer follow the original behavior.

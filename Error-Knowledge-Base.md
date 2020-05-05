@@ -273,3 +273,7 @@ Since the entire community is maintaining all CCI recipes, putting just one name
 #### **<a name="KB-H044">#KB-H044</a>: "NO REQUIRES.ADD()"**
 
 Both `self.requires.add()` and `self.build_requires.add()` have been deprecated in favor of `self.requires()` and `self.build_requires()` which were introduced on Conan 1.x. Both `add()` were introduced during Conan 0.x and since Conan 1.23 they no longer follow the original behavior.
+
+#### **<a name="KB-H045">#KB-H045</a>: "DELETE OPTIONS"**
+
+The method `self.options.remove()` was introduced in Conan 0.x, however, Conan 1.x brings a more pythonic way for removing options from your recipe: `del self.options.<option_name>`

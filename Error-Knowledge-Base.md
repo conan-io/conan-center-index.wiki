@@ -270,6 +270,11 @@ The method [imports](https://docs.conan.io/en/latest/reference/conanfile/methods
 
 Since the entire community is maintaining all CCI recipes, putting just one name in a recipe is unfair, putting all names is unmanageable. All authors can be found in the Git logs.
 
+#### **<a name="KB-H041">#KB-H044</a>: "NO FINAL ENDLINE"**
+
+Source files should end with a final endline.
+This avoids potential warnings/errors like `no new line at the end of file`.
+
 #### **<a name="KB-H044">#KB-H044</a>: "NO REQUIRES.ADD()"**
 
 Both `self.requires.add()` and `self.build_requires.add()` have been deprecated in favor of `self.requires()` and `self.build_requires()` which were introduced on Conan 1.x. Both `add()` were introduced during Conan 0.x and since Conan 1.23 they no longer follow the original behavior.

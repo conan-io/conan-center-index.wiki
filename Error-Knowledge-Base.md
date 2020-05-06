@@ -270,7 +270,7 @@ The method [imports](https://docs.conan.io/en/latest/reference/conanfile/methods
 
 Since the entire community is maintaining all CCI recipes, putting just one name in a recipe is unfair, putting all names is unmanageable. All authors can be found in the Git logs.
 
-#### **<a name="KB-H041">#KB-H044</a>: "NO FINAL ENDLINE"**
+#### **<a name="KB-H041">#KB-H041</a>: "NO FINAL ENDLINE"**
 
 Source files should end with a final endline.
 This avoids potential warnings/errors like `no new line at the end of file`.

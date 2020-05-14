@@ -1,3 +1,6 @@
+### 14-May-2020 - 15:52 CEST
+- Updated Conan client to 1.25.1 version in Windows and Mac agents
+
 ### 13-May-2020 - 09:47 CEST (08e2be6)
 - [refact] Simplify around ComputePackageID and CreatePackage
 - [refact] No need to pass 'winTmpPath' everywhere

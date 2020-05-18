@@ -270,6 +270,10 @@ The method [imports](https://docs.conan.io/en/latest/reference/conanfile/methods
 
 Since the entire community is maintaining all CCI recipes, putting just one name in a recipe is unfair, putting all names is unmanageable. All authors can be found in the Git logs.
 
+#### **<a name="KB-H040">#KB-H040</a>: "NO TARGET NAME"**
+
+According the Conan issue [#6269](https://github.com/conan-io/conan/issues/6269), the attribute `cpp_info.name` should be avoided for Conan Center Index in favor of `cpp_info.names["cmake_find_package"]` and `cpp_info.names["cmake_find_multi_package"]`.
+
 #### **<a name="KB-H041">#KB-H041</a>: "NO FINAL ENDLINE"**
 
 Source files should end with a final endline.

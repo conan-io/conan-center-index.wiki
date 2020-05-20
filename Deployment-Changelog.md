@@ -1,3 +1,6 @@
+### 20-May-2020 - 10:34 CEST
+- Updated Conan client to 1.25.2 version in Windows and Mac agents
+
 ### 14-May-2020 - 15:52 CEST
 - Updated Conan client to 1.25.1 version in Windows and Mac agents
 

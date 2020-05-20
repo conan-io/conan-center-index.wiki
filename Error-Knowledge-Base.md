@@ -286,3 +286,7 @@ Both `self.requires.add()` and `self.build_requires.add()` have been deprecated 
 #### **<a name="KB-H045">#KB-H045</a>: "DELETE OPTIONS"**
 
 The method `self.options.remove()` was introduced in Conan 0.x, however, Conan 1.x brings a more pythonic way for removing options from your recipe: `del self.options.<option_name>`
+
+#### **<a name="KB-H047">#KB-H047</a>: "NO ASCII CHARACTERS"**
+
+According to PEP [263](https://www.python.org/dev/peps/pep-0263/), Unicode literals should only appear in Python code if the encoding is declared on one of the first two lines of the source file. Without such a declaration, any Unicode literal will cause a syntax error for Python 2 interpreters.

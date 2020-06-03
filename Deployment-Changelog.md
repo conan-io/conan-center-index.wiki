@@ -1,3 +1,6 @@
+### 02-June-2020 - 00:02 CEST
+- Updated CMake to 3.16.4 in Windows and Mac agents
+
 ### 20-May-2020 - 10:34 CEST
 - Updated Conan client to 1.25.2 version in Windows and Mac agents
 

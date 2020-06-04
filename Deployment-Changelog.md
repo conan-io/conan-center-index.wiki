@@ -1,3 +1,6 @@
+### 04-June-2020 - 10:39 CEST
+- Add `CONAN_SKIP_BROKEN_SYMLINKS_CHECK=1` in master jobs.
+
 ### 02-June-2020 - 13:06 CEST
 - Avoid partial rebuilds in master jobs. Added `all_packages_done` property fir every reference to track the completion of packages creation.
 

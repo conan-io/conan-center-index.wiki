@@ -5,7 +5,7 @@
 - Add `CONAN_SKIP_BROKEN_SYMLINKS_CHECK=1` in master jobs.
 
 ### 02-June-2020 - 13:06 CEST
-- Avoid partial rebuilds in master jobs. Added `all_packages_done` property fir every reference to track the completion of packages creation.
+- Avoid partial rebuilds in master jobs. Added `all_packages_done` property for every reference to track the completion of packages creation.
 
 ### 02-June-2020 - 00:02 CEST
 - Updated CMake to 3.16.4 in Windows and Mac agents

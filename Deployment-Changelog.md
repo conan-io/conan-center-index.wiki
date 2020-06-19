@@ -1,3 +1,6 @@
+### 18-June-2020 - 18:40 CEST
+- Remove short paths limitation in all Windows agents.
+
 ### 04-June-2020 - 10:39 CEST
 - Add `CONAN_SKIP_BROKEN_SYMLINKS_CHECK=1` in master jobs.
 

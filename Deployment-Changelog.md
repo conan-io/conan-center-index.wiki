@@ -1,3 +1,6 @@
+### 24-June-2020 - 10:55 CEST
+- Updated Conan client to the 1.26.1 version in Windows and Mac agents.
+
 ### 18-June-2020 - 18:40 CEST
 - Remove short paths limitation in all Windows agents.
 
@@ -8,13 +11,13 @@
 - Avoid partial rebuilds in master jobs. Added `all_packages_done` property for every reference to track the completion of packages creation.
 
 ### 02-June-2020 - 00:02 CEST
-- Updated CMake to 3.16.4 in Windows and Mac agents
+- Updated CMake to 3.16.4 in Windows and Mac agents.
 
 ### 20-May-2020 - 10:34 CEST
-- Updated Conan client to 1.25.2 version in Windows and Mac agents
+- Updated Conan client to the 1.25.2 version in Windows and Mac agents.
 
 ### 14-May-2020 - 15:52 CEST
-- Updated Conan client to 1.25.1 version in Windows and Mac agents
+- Updated Conan client to 1.25.1 version in Windows and Mac agents.
 
 ### 13-May-2020 - 09:47 CEST (08e2be6)
 - [refact] Simplify around ComputePackageID and CreatePackage

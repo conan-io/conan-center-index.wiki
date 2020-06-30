@@ -1,3 +1,18 @@
+### 30-June-2020 - 16:10 CEST
+
+- Add JenkinsPipelineUnit to test the Jenkinsfile
+- [bug] Compare keys in maps using actual strings
+- Clean workspace after running the job
+- Clean workspace for all nodes
+- [refact] Promote usage of 'ConanReference'
+- [ListProfiles] New job to list profiles
+- [fix] Add grabs to all vars
+- [Refactor] getTmpDir() util
+- [ListProfiles] Optionally use reference to list profiles
+- [refact] Some cleaning around build configurations
+- [fix] Profiles no longer contain empty [env] and [build_requires] sections
+- [fix] Fix checkExportSanity function
+
 ### 24-June-2020 - 10:55 CEST
 - Updated Conan client to the 1.26.1 version in Windows and Mac agents.
 

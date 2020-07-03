@@ -24,11 +24,21 @@ We know that using `find_package()` and relying on the CMake behavior to find th
 
 Conan has an abstraction over the packages build system and description by using [generators](https://docs.conan.io/en/latest/reference/generators.html). Those generators translate the information of the dependency graph and create a suitable file that can be consumed by your build system.
 
-In the past, we have found that the logic of some of the CMake's find/config or pkg-config files can lead to broken scenarios with other dependencies and hardcoded paths that would make the package broken when shared and consumed.
+In the past, we have found that the logic of some of the CMake's find/config or pkg-config files can lead to broken scenarios due to issues with:
 
-Thus, we believe that Conan already provides ways to consume those packages in the same way by using generators like [cmake_find_package](https://docs.conan.io/en/latest/reference/generators/cmake_find_package.html)* or [pkg_config](https://docs.conan.io/en/latest/reference/generators/pkg_config.html). That way all the information is consistent in the graph and you also point to the exact dependency package you want to use.
+- Transitive dependencies: The find logic of CMake can lead to link libraries with system libraries instead of the ones specified in the conanfile.
+- Different build type configurations: Usually those files are not prepared to handle multiconfiguration development while switching between release/debug build types for example.
+- Absolute paths: Usually, those files include absolute paths that would make the package broken when shared and consumed.
+- Hardcoded versions of dependencies as well as build options that make overriding dependencies from the consumer not possible.
+
+We believe that the package manager should be the one responsible to handle this information in order to achieve a deterministic and controlled behavior.
+Regarding the integration with CMake, Conan already provides ways to consume those packages in the same way by using generators like [cmake_find_package](https://docs.conan.io/en/latest/reference/generators/cmake_find_package.html)* or [cmake_find_package_multi](https://docs.conan.io/en/latest/reference/generators/cmake_find_package.html) and features like [components](https://docs.conan.io/en/latest/creating_packages/package_information.html#using-components) to define internal libraries of a package and generate proper CMake targets or [build_modules](https://docs.conan.io/en/latest/reference/conanfile/attributes.html) to package build system utilities like CMake macros. 
+
+Defining the package information in the recipe is also useful in order to consume those packages from a different build system, for example using pkg-config with the [pkg_config generator](https://docs.conan.io/en/latest/reference/generators/pkg_config.html).
 
 Finally, by not allowing these files we make packages agnostic to the consumer as the logic of those files is not in the package but in the way the consumer wants the information.
+
+If you really think this is an issue and there is something missing to cover the use case of a library you want to contribute to ConanCenter, please do not hesitate to open an issue and we will be happy to hear your feedback.
 
 \* Take a look at the integrations section to learn more: https://docs.conan.io/en/latest/integrations/build_system/cmake/cmake_find_package_generator.html
 
@@ -54,8 +64,6 @@ Unless they are a general and extended utility in recipes (in which case, we sho
 ## What version should packages use for libraries without official releases?
 
 The notation shown below is used for publishing packages where the original library does not make official releases. Thus we use a datestamp corresponding to the date of a commit. In order to create reproducible builds, we also "commit-lock" to the latest commit on that day. Otherwise, users would get inconsistent results over time when rebuilding the package. An example of this is the [NanoRange](https://github.com/tcbrindle/NanoRange) library, where its package reference is `nanorange/20191001` and its sources are locked the latest commit on that date: https://github.com/conan-io/conan-center-index/blob/master/recipes/nanorange/all/conandata.yml#L2L3
-
-
 
 ## Is the Jenkins orchestration library publicly available?
 

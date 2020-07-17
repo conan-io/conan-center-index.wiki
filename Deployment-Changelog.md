@@ -1,3 +1,11 @@
+### 17-July-2020 - 18:54 CEST
+
+- [feature] Allow documentation inside the repository itself in the `docs` folder
+- [feature] Add scheduled job to validate recipes using last released hooks
+- [feature] Minimize paths used by the CCI library to build packages
+- [bugfix] Recover the shortest path for the `CONAN_USER_HOME_SHORT` environment variable
+- [engineering] Improve regression testing for pipeline jobs.
+
 ### 30-June-2020 - 16:10 CEST
 
 - Add JenkinsPipelineUnit to test the Jenkinsfile

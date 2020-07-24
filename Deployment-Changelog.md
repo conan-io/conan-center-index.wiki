@@ -1,5 +1,7 @@
-### 17-July-2020 - 18:54 CEST
+### 24-July-2020 - 12:52 CEST
+- Updated Conan client to the 1.27.1 version in Windows and Mac agents.
 
+### 17-July-2020 - 18:54 CEST
 - [feature] Allow documentation inside the repository itself in the `docs` folder
 - [feature] Add scheduled job to validate recipes using last released hooks
 - [feature] Minimize paths used by the CCI library to build packages
@@ -7,7 +9,6 @@
 - [engineering] Improve regression testing for pipeline jobs.
 
 ### 30-June-2020 - 16:10 CEST
-
 - Add JenkinsPipelineUnit to test the Jenkinsfile
 - [bug] Compare keys in maps using actual strings
 - Clean workspace after running the job

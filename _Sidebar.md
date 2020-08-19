@@ -1,5 +1,0 @@
-- [Home](https://github.com/conan-io/conan-center-index/wiki)
-- [Supported platforms and configurations](https://github.com/conan-io/conan-center-index/wiki/Supported-Platforms-And-Configurations)
-- [FAQ](https://github.com/conan-io/conan-center-index/wiki/FAQ)
-- [Error Knowledge Base](https://github.com/conan-io/conan-center-index/wiki/Error-Knowledge-Base)
-- [Deployment Changelog](https://github.com/conan-io/conan-center-index/wiki/Deployment-Changelog)
